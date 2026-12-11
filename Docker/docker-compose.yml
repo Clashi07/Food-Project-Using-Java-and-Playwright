@@ -1,0 +1,12 @@
+services:
+  food-project-tests:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    volumes:
+      - ../target:/workspace/target
+      - ../reports:/workspace/reports
+      - ../allure-reports:/workspace/allure-reports
+      - ../TestData.properties:/workspace/TestData.properties:ro
+    environment:
+      - HEADLESS=true

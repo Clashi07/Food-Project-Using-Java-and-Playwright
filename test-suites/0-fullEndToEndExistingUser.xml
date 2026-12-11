@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Same full flow as 0-fullEndToEnd.xml, but the customer logs in as an EXISTING user (existing.user.phone in
+     TestData.properties, default 01700000001) instead of a random new one. To run it together with the
+     new-user flow use 0-fullEndToEndAll.xml (plain `mvn test`). -->
+<suite name="FoodProjectFullEndToEndExistingUserSuite" preserve-order="true">
+    <test name="FullEndToEndExistingUser" preserve-order="true">
+        <classes>
+            <class name="WebFunctionalTests.EndToEnd.FullEndToEndExistingUserTest"/>
+        </classes>
+    </test>
+</suite>

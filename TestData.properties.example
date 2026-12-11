@@ -1,0 +1,94 @@
+# Copy this file to TestData.properties (repo root) and fill in real values.
+# TestData.properties is gitignored — never commit real credentials/URLs there.
+
+# Base URL of the site under test
+base.url=https://dev-food.example.com
+
+# Base URL of the backend API (if different host from base.url)
+api.base.url=https://dev-food-api.example.com
+
+# Playwright execution
+headless=true
+browser=chromium
+slowmo.ms=0
+default.timeout.ms=30000
+
+# Test credentials
+# Tests log in with a new random number every time (init.BaseRunner.newCustomerPhone())
+# instead of using test.user.phone, to avoid the backend's per-number 24h rate limit
+# on /login/request. otp 1234 is the fixed dev OTP.
+test.user.phone=01700000000
+test.user.otp=1234
+
+# Existing customer for FullEndToEndExistingUserTest: the same full flow, but it logs in with THIS number
+# instead of a random 011... one. The backend locks a number after a few logins ("wait 24 hours"), so do not hammer it.
+existing.user.phone=01700000001
+
+# Delivery location used for every test (BaseRunner grants browser geolocation here).
+# A restaurant's availability is geo-fenced - pick coordinates confirmed in range
+# for whatever restaurant your tests order from.
+delivery.latitude=23.7925
+delivery.longitude=90.4078
+
+# Restaurant admin portal ("web-restaurant") — the URL redirects to a shared
+# admin auth host (dev-admin.example.com) then lands back here after login.
+restaurant.admin.url=https://dev-foodadmin.example.com
+restaurant.admin.email=CHANGE_ME
+restaurant.admin.password=CHANGE_ME
+
+# Food Admin Management portal (staff backoffice, not the per-restaurant portal above)
+admin.portal.url=https://dev-admin.example.com/public/login
+admin.portal.email=CHANGE_ME
+admin.portal.password=CHANGE_ME
+
+# Admin flow (create restaurant -> category -> food)
+# Pause before the browser closes, and how long to wait after each file upload
+close.delay.ms=5000
+upload.wait.ms=1500
+# Fake GPS used by the map's "Use my location" button (Gulshan 1)
+geo.latitude=23.7806
+geo.longitude=90.4166
+# Upload files, kept in resources/files
+file.logo=Logo.jpg
+file.cover=Cover.jpg
+file.doc=doc.jpeg
+file.food=testfood.jpg
+
+# Restaurant APIs used by the admin flow
+api.verify.url=https://dev-api.example.com/services/food/api/restaurant
+api.activation.url=https://dev-api.example.com/services/admin/api/restaurant-activation
+
+# Google Sheets (share the sheet, as Editor, with the client_email inside google-credentials.json)
+google.sheet.id=CHANGE_ME
+google.sheet.scenario.tab=Scenario
+google.sheet.credentials.tab=Credentials
+# One row per test that used the customer web (phone, restaurant, food, promo, chat...). Created on first use.
+google.sheet.customer.tab=customer_track
+# Set false (or run with -Dcustomer.sheet.enabled=false) to stop saving customer data to the sheet
+customer.sheet.enabled=true
+google.credentials.path=google-credentials.json
+
+# Driver-app order-status API (see foodAPIs/driverModule/DriverAPI.java)
+driver.api.base.url=http://dev-api.example.com
+driver.auth.token=CHANGE_ME
+driver.device.id=CHANGE_ME
+
+# Real-time order-status MQTT listener (utils/MqttListener.java) — CONFIRMED
+# (2026-09-30, decompiled from dev-food.example.com's mqtt-message.service.ts).
+# Broker is MQTT v5 over WebSocket. Topic/username/token are per-session, read
+# directly off the Playwright page's cookies by MqttListener.connectFromWebSession()
+# after login — nothing else to configure here.
+mqtt.broker.url=wss://dev-mqtt.example.com/mqtt
+
+# Reporting
+extent.report.path=target/ExtentReport/index.html
+
+# Mobile (Food Project rider app) - package/activity of the app under test on the
+# connected device. Find via `adb shell pm path <package>` and
+# `adb shell cmd package resolve-activity --brief <package>`.
+android.app.package=com.example.rider
+android.app.activity=com.example.rider.MainActivity
+
+# Real phone for the real-driver tests: DeviceProperties/<name>.properties (serial + driver app).
+# Empty = no profile, the single attached phone is used.
+device.profile=

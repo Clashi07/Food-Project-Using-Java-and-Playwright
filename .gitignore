@@ -1,0 +1,45 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Mobile tests (not pushed)
+src/test/java/MobileTests/
+src/test/java/init/MobileBaseRunner.java
+test-suites/mobile-testng.xml
+
+# Standalone API testing sandbox (Postman/Newman) - exploratory, not pushed
+api-testing/
+
+# Local notes, bug-tracker exports, generated HTML reports, login-flow screenshots and the VS Code workspace (not pushed)
+/HANDOFF.md
+/sqa.md
+/Bug-Tracker.xlsx
+/Bug-Tracker.xml
+/food-project-java-playwright.code-workspace
+/ls[0-9]_*.png
+/mqtt-integration.html
+/mqtt_diagram.html
+/readme.html
+/validationflows.html
+
+# Restaurant-app 401 / forced-logout probe (standalone adb + Python scripts, local only)
+restaurant-app-401-probe/
+
+# Hand-written HTML findings reports from E2E runs (local only)
+/bug_results/*.html
+
+# TestNG default output dir (was ignored by the old admin-portal-automation/.gitignore)
+test-output/
+
+# Generated reports (Extent + Allure) and the Allure tool that allure-maven downloads
+/reports/
+/allure-reports/
+/.allure/
+
+# Local settings and secrets - never commit
+TestData.properties
+google-credentials.json
+bug_results/

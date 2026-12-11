@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="FoodProjectOrderLifecycleSuite">
+
+    <test name="OrderLifecycle">
+        <classes>
+            <class name="WebFunctionalTests.EndToEnd.OrderLifecycleTest"/>
+        </classes>
+    </test>
+
+</suite>

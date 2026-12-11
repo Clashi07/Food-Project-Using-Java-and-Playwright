@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EndToEndSuite" preserve-order="true">
+    <test name="EndToEnd" preserve-order="true">
+        <classes>
+            <class name="WebFunctionalTests.EndToEnd.EndToEndTest"/>
+        </classes>
+    </test>
+</suite>

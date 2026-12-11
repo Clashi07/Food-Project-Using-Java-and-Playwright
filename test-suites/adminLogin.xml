@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Food Project Admin Portal Login">
+    <test name="Login">
+        <classes>
+            <class name="WebFunctionalTests.AdminPortal.AdminLoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Restaurant Login">
+        <classes>
+            <class name="WebFunctionalTests.AdminPortal.RestaurantLoginTest"/>
+        </classes>
+    </test>
+</suite>
